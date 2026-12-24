@@ -37,6 +37,7 @@ export const CATALOG: readonly CatalogEntry[] = [
   { name: 'currency', area: 'data' },
   { name: 'country', area: 'data' },
   { name: 'ksuid', area: 'data' },
+  { name: 'bsuid', area: 'data' },
   { name: 'encoder', area: 'data' },
   { name: 'logger', area: 'infrastructure' },
   { name: 'environment-variable', area: 'infrastructure' },
