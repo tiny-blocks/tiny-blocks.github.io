@@ -15,6 +15,8 @@ const README = [
   '',
   'Built on [mapper](https://github.com/tiny-blocks/mapper) and [PHP](https://www.php.net).',
   '',
+  'Documentation: [tiny-blocks.github.io/collection](https://tiny-blocks.github.io/collection/)',
+  '',
   '## Installation',
   '',
   '```',
@@ -58,6 +60,15 @@ describe('the documentation of a library', () => {
 
     // Then only the sections of the library itself are left, a heading inside code included as code
     expect(headings).toEqual(['## Overview', '## How to use', '## not a heading'])
+  })
+
+  it('leaves out the link to the page itself', () => {
+    // Given a README whose Overview ends with the link to its page
+
+    // When it becomes the documentation of that page
+
+    // Then the link is not repeated on it
+    expect(page).not.toContain('Documentation:')
   })
 
   it('links another library of the catalog to its page and keeps outside links', () => {

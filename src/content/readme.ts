@@ -13,6 +13,9 @@ import { ORGANIZATION, rawUrl, repositoryUrl } from './catalog'
 /** The sections every README carries that the page draws on its own. */
 const DROPPED = new Set(['installation', 'license', 'contributing', 'code of conduct'])
 
+/** The line that links this same page, which is only useful on GitHub. */
+const OWN_PAGE = /^Documentation: \[[^\]]*\]\([^)]*\)$/
+
 const FENCE = /^\s*(```|~~~)/
 
 /** Splits a Markdown document at its `##` headings, ignoring any inside a code block. */
@@ -54,6 +57,7 @@ export function documentation(name: string, readme: string, catalog: ReadonlySet
   return body
     .filter((section) => !DROPPED.has(headingOf(section)))
     .flat()
+    .filter((line) => !OWN_PAGE.test(line))
     .filter((line) => !/^\s*<div id=['"][^'"]*['"]>\s*<\/div>\s*$/.test(line))
     .join('\n')
     .replace(/(!?)\[([^\]]*)\]\(([^)\s]+)\)/g, (_, bang: string, label: string, target: string) => {
