@@ -6,7 +6,7 @@
 import { render } from 'astro:content'
 import type { Library } from '../content'
 import { AREA_TEXT, packagistUrl, repositoryUrl } from '../content/catalog'
-import { MAIN_ID, releaseDate, TEXT } from '../content/site'
+import { MAIN_ID, releaseDate, SITE, TEXT } from '../content/site'
 import BaseLayout from '../layouts/BaseLayout.astro'
 import Icon from './Icon.astro'
 
@@ -33,7 +33,7 @@ const relations = [
 ---
 
 <BaseLayout
-  title={TEXT.library.headline(data.title)}
+  title={data.headline}
   description={description}
   path={`/${data.name}/`}
   kind="article"
@@ -58,6 +58,9 @@ const relations = [
         runtimePlatform: `PHP ${data.php}`,
         version: data.version,
         license: `https://spdx.org/licenses/${data.license}.html`,
+        dateModified: data.released,
+        keywords: data.keywords,
+        author: { '@type': 'Organization', name: SITE.name, url: new URL('/', origin).href },
       },
     ],
   }}
@@ -71,7 +74,10 @@ const relations = [
             <span aria-hidden="true">/</span>
             <a href={`/#area-${data.area}`}>{AREA_TEXT[data.area].title}</a>
           </nav>
-          <h1 class="tb-cover__title">{data.title}</h1>
+          <h1>
+            <span class="tb-cover__title" data-pagefind-meta="title">{data.title}</span>
+            <span class="tb-cover__headline">{data.headline}</span>
+          </h1>
           <p class="tb-cover__package">{packageName}</p>
           <p class="tb-cover__lede">{data.description}</p>
           <div class="tb-install" data-pagefind-ignore>

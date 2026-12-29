@@ -8,6 +8,7 @@ import type { Manifest } from './graph'
 
 interface ComposerFile extends Manifest {
   readonly description?: string
+  readonly keywords?: readonly string[]
   readonly license?: string | readonly string[]
 }
 
