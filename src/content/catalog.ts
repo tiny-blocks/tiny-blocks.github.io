@@ -39,6 +39,7 @@ export const CATALOG: readonly CatalogEntry[] = [
   { name: 'uuid', area: 'data' },
   { name: 'ksuid', area: 'data' },
   { name: 'bsuid', area: 'data' },
+  { name: 'id-number', area: 'data' },
   { name: 'encoder', area: 'data' },
   { name: 'logger', area: 'infrastructure' },
   { name: 'environment-variable', area: 'infrastructure' },
