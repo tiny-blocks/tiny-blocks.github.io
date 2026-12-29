@@ -53,11 +53,11 @@ export const AREA_TEXT: Readonly<Record<Area, { readonly title: string; readonly
   },
   http: {
     title: 'HTTP',
-    lede: 'PSR-7, PSR-15, PSR-17 and PSR-18 primitives, and the middleware every service rewrites.',
+    lede: 'Requests, responses and a client on PSR-7 and PSR-18, and PSR-15 middleware for logs, errors and correlation.',
   },
   data: {
     title: 'Data and values',
-    lede: 'Collections, mapping, time, exact numbers, money, countries and identifiers.',
+    lede: 'Collections, mapping, time, exact numbers, currencies, countries and identifiers.',
   },
   infrastructure: {
     title: 'Infrastructure',
