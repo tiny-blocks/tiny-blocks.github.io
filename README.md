@@ -38,8 +38,8 @@ of blocks and every page lists as what the library stands on and what stands on 
 
 ### Adding a library
 
-Add one line to `CATALOG` in `src/content/catalog.ts`, with the name of the repository and the area the home lists it
-under. Everything else is read from the library itself.
+Add one line to `CATALOG` in `src/content/catalog.ts`, with the name of the repository, the area the home lists it under
+and the headline that titles its page on search engines. Everything else is read from the library itself.
 
 ## Installation
 

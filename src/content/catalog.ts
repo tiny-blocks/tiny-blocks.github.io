@@ -18,32 +18,34 @@ export interface CatalogEntry {
   /** The name of the repository, which is also the name of the Composer package after the vendor. */
   readonly name: string
   readonly area: Area
+  /** What the library is in the words people search for, which titles its page on search engines. */
+  readonly headline: string
 }
 
 export const CATALOG: readonly CatalogEntry[] = [
-  { name: 'building-blocks', area: 'domain' },
-  { name: 'value-object', area: 'domain' },
-  { name: 'outbox', area: 'domain' },
-  { name: 'http', area: 'http' },
-  { name: 'http-correlation-id', area: 'http' },
-  { name: 'http-error-handler', area: 'http' },
-  { name: 'http-health-check', area: 'http' },
-  { name: 'http-logging', area: 'http' },
-  { name: 'http-query', area: 'http' },
-  { name: 'collection', area: 'data' },
-  { name: 'mapper', area: 'data' },
-  { name: 'time', area: 'data' },
-  { name: 'math', area: 'data' },
-  { name: 'currency', area: 'data' },
-  { name: 'country', area: 'data' },
-  { name: 'uuid', area: 'data' },
-  { name: 'ksuid', area: 'data' },
-  { name: 'bsuid', area: 'data' },
-  { name: 'id-number', area: 'data' },
-  { name: 'encoder', area: 'data' },
-  { name: 'logger', area: 'infrastructure' },
-  { name: 'environment-variable', area: 'infrastructure' },
-  { name: 'docker-container', area: 'infrastructure' },
+  { name: 'building-blocks', area: 'domain', headline: 'DDD aggregates and domain events for PHP' },
+  { name: 'value-object', area: 'domain', headline: 'Value objects with structural equality for PHP' },
+  { name: 'outbox', area: 'domain', headline: 'Transactional Outbox for PHP and Doctrine DBAL' },
+  { name: 'http', area: 'http', headline: 'PSR-7 responses and PSR-18 client for PHP' },
+  { name: 'http-correlation-id', area: 'http', headline: 'Correlation ID middleware for PHP' },
+  { name: 'http-error-handler', area: 'http', headline: 'PSR-15 error handler middleware for PHP' },
+  { name: 'http-health-check', area: 'http', headline: 'Liveness and readiness checks for PHP' },
+  { name: 'http-logging', area: 'http', headline: 'HTTP request logging middleware for PHP' },
+  { name: 'http-query', area: 'http', headline: 'RSQL filtering and pagination for PHP' },
+  { name: 'collection', area: 'data', headline: 'Type-safe and lazy collections for PHP' },
+  { name: 'mapper', area: 'data', headline: 'Object to array and JSON mapper for PHP' },
+  { name: 'time', area: 'data', headline: 'Immutable date and time library for PHP' },
+  { name: 'math', area: 'data', headline: 'Arbitrary-precision decimal math for PHP' },
+  { name: 'currency', area: 'data', headline: 'ISO 4217 currency enum for PHP' },
+  { name: 'country', area: 'data', headline: 'ISO 3166 countries and subdivisions for PHP' },
+  { name: 'uuid', area: 'data', headline: 'RFC 9562 UUID value objects for PHP' },
+  { name: 'ksuid', area: 'data', headline: 'KSUID, time-sortable unique IDs for PHP' },
+  { name: 'bsuid', area: 'data', headline: 'WhatsApp business-scoped user ID for PHP' },
+  { name: 'id-number', area: 'data', headline: 'CPF, CNPJ and ID number validation for PHP' },
+  { name: 'encoder', area: 'data', headline: 'Base62 encoder and decoder for PHP' },
+  { name: 'logger', area: 'infrastructure', headline: 'PSR-3 structured logger for PHP' },
+  { name: 'environment-variable', area: 'infrastructure', headline: 'Type-safe environment variables for PHP' },
+  { name: 'docker-container', area: 'infrastructure', headline: 'Docker containers for PHP integration tests' },
 ]
 
 export const AREA_TEXT: Readonly<Record<Area, { readonly title: string; readonly lede: string }>> = {

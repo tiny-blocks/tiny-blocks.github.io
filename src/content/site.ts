@@ -11,7 +11,7 @@ export const SITE = {
   meta: {
     title: 'Tiny Blocks · Small, focused PHP libraries',
     description:
-      'Small, focused, framework-agnostic PHP libraries for collections, time, HTTP, object mapping, logging, identifiers and Domain Driven Design.',
+      'Small, framework-agnostic PHP libraries for collections, time, HTTP, mapping, logging, currencies, countries, ID numbers, UUIDs and Domain Driven Design.',
   },
 } as const
 
@@ -61,8 +61,6 @@ export const TEXT = {
     standalone: 'Nothing. It depends on no other library of Tiny Blocks.',
     unused: 'No other library of Tiny Blocks yet.',
     onThisPage: 'On this page',
-    /** The title of a library page for search engines and link previews. */
-    headline: (title: string) => `${title} for PHP`,
     /** What closes the description of a library page when the summary of the library is short. */
     pitch: 'A small, framework-agnostic PHP library from Tiny Blocks.',
   },
