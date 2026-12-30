@@ -62,7 +62,7 @@ export default defineConfig({
     plugins: [tailwindcss(), importWithoutPreload()],
     /**
      * Every script is served as a file rather than inlined into the page, so the import of the search index
-     * keeps its real address and the scripts are cached across pages.
+     * keeps its real address, and the scripts are cached across pages.
      */
     build: {
       assetsInlineLimit: 0,
