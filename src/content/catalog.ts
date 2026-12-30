@@ -36,6 +36,7 @@ export const CATALOG: readonly CatalogEntry[] = [
   { name: 'mapper', area: 'data', headline: 'Object to array and JSON mapper for PHP' },
   { name: 'time', area: 'data', headline: 'Immutable date and time library for PHP' },
   { name: 'math', area: 'data', headline: 'Arbitrary-precision decimal math for PHP' },
+  { name: 'money', area: 'data', headline: 'Immutable money with exact arithmetic for PHP' },
   { name: 'currency', area: 'data', headline: 'ISO 4217 currency enum for PHP' },
   { name: 'country', area: 'data', headline: 'ISO 3166 countries and subdivisions for PHP' },
   { name: 'uuid', area: 'data', headline: 'RFC 9562 UUID value objects for PHP' },
