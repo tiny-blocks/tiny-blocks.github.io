@@ -13,9 +13,9 @@ const README = [
   '',
   '## Overview',
   '',
-  'Built on [mapper](https://github.com/tiny-blocks/mapper) and [PHP](https://www.php.net).',
+  '[Collection](https://tiny-blocks.github.io/collection/) gives arrays a fluent API.',
   '',
-  'Documentation: [tiny-blocks.github.io/collection](https://tiny-blocks.github.io/collection/)',
+  'Built on [mapper](https://github.com/tiny-blocks/mapper) and [PHP](https://www.php.net).',
   '',
   '## Installation',
   '',
@@ -62,13 +62,14 @@ describe('the documentation of a library', () => {
     expect(headings).toEqual(['## Overview', '## How to use', '## not a heading'])
   })
 
-  it('leaves out the link to the page itself', () => {
-    // Given a README whose Overview ends with the link to its page
+  it('turns the link to the page itself into plain text', () => {
+    // Given a README whose Overview opens with the name of the library, linked to its page
 
     // When it becomes the documentation of that page
 
-    // Then the link is not repeated on it
-    expect(page).not.toContain('Documentation:')
+    // Then the name stays without the link
+    expect(page).toContain('\nCollection gives arrays a fluent API.')
+    expect(page).not.toContain('tiny-blocks.github.io')
   })
 
   it('links another library of the catalog to its page and keeps outside links', () => {

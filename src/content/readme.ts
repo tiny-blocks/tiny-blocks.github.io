@@ -6,15 +6,18 @@
  * on its own what the README spells out for GitHub: the title and the badge go to the cover, the table of
  * contents is drawn from the headings, the Installation section becomes the copyable command, and the
  * License and Contributing sections are the same for every library. Links relative to the repository
- * are made absolute, and a link to another library of the catalog becomes a link to its page.
+ * are made absolute, a link to another library of the catalog becomes a link to its page, and a link to
+ * the page itself becomes plain text.
  */
 import { ORGANIZATION, rawUrl, repositoryUrl } from './catalog'
 
 /** The sections every README carries that the page draws on its own. */
 const DROPPED = new Set(['installation', 'license', 'contributing', 'code of conduct'])
 
-/** The line that links this same page, which is only useful on GitHub. */
-const OWN_PAGE = /^Documentation: \[[^\]]*\]\([^)]*\)$/
+/** Answers whether a link leads to the page that shows it, which is only useful outside the site. */
+function leadsToItself(name: string, target: string): boolean {
+  return target.replace(/\/$/, '') === `https://${ORGANIZATION}.github.io/${name}`
+}
 
 const FENCE = /^\s*(```|~~~)/
 
@@ -57,10 +60,12 @@ export function documentation(name: string, readme: string, catalog: ReadonlySet
   return body
     .filter((section) => !DROPPED.has(headingOf(section)))
     .flat()
-    .filter((line) => !OWN_PAGE.test(line))
     .filter((line) => !/^\s*<div id=['"][^'"]*['"]>\s*<\/div>\s*$/.test(line))
     .join('\n')
     .replace(/(!?)\[([^\]]*)\]\(([^)\s]+)\)/g, (_, bang: string, label: string, target: string) => {
+      if (leadsToItself(name, target)) {
+        return label
+      }
       return `${bang}[${label}](${resolve(name, target, bang === '!', catalog)})`
     })
     .replace(/(<img[^>]*\ssrc=")([^"]+)(")/g, (_, open: string, target: string, close: string) => {
