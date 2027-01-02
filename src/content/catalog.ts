@@ -43,6 +43,7 @@ export const CATALOG: readonly CatalogEntry[] = [
   { name: 'ksuid', area: 'data', headline: 'KSUID, time-sortable unique IDs for PHP' },
   { name: 'bsuid', area: 'data', headline: 'WhatsApp business-scoped user ID for PHP' },
   { name: 'id-number', area: 'data', headline: 'CPF, CNPJ and ID number validation for PHP' },
+  { name: 'phone', area: 'data', headline: 'Phone number validation and formatting for PHP' },
   { name: 'encoder', area: 'data', headline: 'Base62 encoder and decoder for PHP' },
   { name: 'logger', area: 'infrastructure', headline: 'PSR-3 structured logger for PHP' },
   { name: 'environment-variable', area: 'infrastructure', headline: 'Type-safe environment variables for PHP' },
